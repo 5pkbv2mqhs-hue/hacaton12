@@ -1,6 +1,26 @@
+# Виртуальное окружение
 .venv/
+venv/
+
+# Служебные файлы Python
 __pycache__/
+*.pyc
+
+# Служебные файлы тестирования
+.pytest_cache/
+
+# Служебные файлы Jupyter
+.ipynb_checkpoints/
+
+# Данные и результаты
+data/
 *.csv
 *.xlsb
 *.xlsx
-data/
+*.xls
+
+# Архивы
+*.zip
+
+# Переменные окружения
+.env
