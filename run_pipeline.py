@@ -243,7 +243,10 @@ def run_pipeline(mode: str, data_dir: Path, figures_dir: Path) -> None:
         print(returns_df.to_string(index=False))
 
     figures_dir.mkdir(parents=True, exist_ok=True)
-    eda_stats = run_eda(train_df, output_dir=str(figures_dir))
+    # Итоговый описательный EDA по всему очищенному периоду (раздел 6 ТЗ);
+    # обучение моделей ниже выполняется строго на train_df без утечки из test.
+    full_clean_df = pd.concat([train_df, test_df], ignore_index=True)
+    eda_stats = run_eda(full_clean_df, output_dir=str(figures_dir))
     print("EDA выполнен, ключи статистики:", list(eda_stats.keys()))
 
     pop_data = build_popularity(train_df)
