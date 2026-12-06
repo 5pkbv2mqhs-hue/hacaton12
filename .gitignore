@@ -2,7 +2,8 @@
 .venv/
 venv/
 
-# Служебные файлы Python
+# Служебные файлы ОС и Python
+.DS_Store
 __pycache__/
 *.pyc
 
@@ -12,9 +13,14 @@ __pycache__/
 # Служебные файлы Jupyter
 .ipynb_checkpoints/
 
-# Данные и результаты
-data/
+# Данные и результаты (реальные чеки в data/processed и data/raw скрыты, demo разрешён)
+data/*
+!data/demo/
 *.csv
+!metrics.csv
+!recommendations.csv
+!outputs/metrics_no_pack.csv
+!data/demo/*.csv
 *.xlsb
 *.xlsx
 *.xls
