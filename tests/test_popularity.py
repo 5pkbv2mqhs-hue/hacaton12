@@ -13,16 +13,16 @@ def make_data():
 
 def test_build_popularity():
     pop = build_popularity(make_data())
-    assert pop.item_id.tolist() == ['A', 'B', 'C']
-    assert pop.receipt_count.tolist() == [2, 2, 1]
+    assert pop.item_id.tolist() == ['A', 'B', 'P', 'C']
+    assert pop.receipt_count.tolist() == [2, 2, 2, 1]
 
 # Один тест запускается для пяти разных корзин.
 @pytest.mark.parametrize('basket,k,expected', [
     ([], 2, ['A', 'B']),
-    (['A'], 2, ['B', 'C']),
+    (['A'], 2, ['B', 'P']),
     (['X'], 2, ['A', 'B']),
-    (['A', 'B'], 5, ['C']),
-    (['A', 'B', 'C'], 5, []),
+    (['A', 'B'], 5, ['P', 'C']),
+    (['A', 'B', 'C', 'P'], 5, []),
 ])
 def test_recommend(basket, k, expected):
     pop = build_popularity(make_data())
@@ -30,7 +30,10 @@ def test_recommend(basket, k, expected):
 
 
 def test_packaging():
-    assert 'P' not in build_popularity(make_data()).item_id.tolist()
+    train = make_data()
+    pop = build_popularity(train)
+    assert set(pop.item_id) == set(train.item_id)
+    assert pop.loc[pop.item_id == 'P', 'receipt_count'].tolist() == [2]
 
 
 def test_invalid_k():
